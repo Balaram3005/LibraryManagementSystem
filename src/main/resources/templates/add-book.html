@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Book</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-image:url("https://img.freepik.com/premium-photo/educational-concept-books-blue_387680-275.jpg") ;
+            background-size:cover;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            
+            
+        }
+
+        .box {
+            background: #fff;
+            padding: 30px 50px;
+            width: 300px;
+            border-radius: 10px;
+            margin-right: 100px;
+        }
+
+        .box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .box input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .box input:focus {
+            outline: none;
+            border-color: #66a6ff;
+        }
+
+        .box button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #66a6ff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .box button:hover {
+            background: #4a90e2;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Add Book</h2>
+
+    <form th:action="@{/books/save}" th:object="${book}" method="post">
+        <input type="text" th:field="*{title}" placeholder="Book Title" required>
+        <input type="text" th:field="*{author}" placeholder="Author Name" required>
+        <input type="text" th:field="*{category}" placeholder="Category">
+        <input type="number" th:field="*{quantity}" placeholder="Quantity" required>
+        <input type="number" th:field="*{price}" placeholder="Price" required>
+
+        <button type="submit">Save Book</button>
+    </form>
+</div>
+
+</body>
+</html>

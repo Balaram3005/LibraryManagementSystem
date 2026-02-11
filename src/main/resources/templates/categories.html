@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Library Categories</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background-color: #e6f2f5;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 6px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #d9eaf2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        .back-link {
+            text-decoration: none;
+            background-color: #4a90e2;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Library Categories</h1>
+
+    <table>
+        <tr>
+            <th>Sl. No.</th>
+            <th>Category Name</th>
+        </tr>
+
+        <tr th:each="cat, iterStat : ${categories}">
+            <td th:text="${iterStat.count}"></td>
+            <td th:text="${cat}"></td>
+        </tr>
+    </table>
+
+    <a th:href="@{/index}" class="back-link">← Back</a>
+</div>
+
+</body>
+</html>

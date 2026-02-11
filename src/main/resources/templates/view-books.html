@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Books</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background-image:url("https://png.pngtree.com/background/20230527/original/pngtree-an-old-bookcase-in-a-library-picture-image_2760144.jpg");
+            padding: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .top-bar {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .top-bar a {
+            text-decoration: none;
+            padding: 8px 14px;
+            background-color: #2e8b57;
+            color: white;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            background-color: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 4px 8px;
+            color: white;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        .edit {
+            background-color: #1e90ff;
+        }
+
+        .delete {
+            background-color: #dc3545;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            background-color: #6c63ff;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Books List</h2>
+
+<div class="top-bar">
+    <a th:href="@{/books/add}">Add Book</a>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="book : ${list}">
+        <td th:text="${book.id}"></td>
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.category}"></td>
+        <td th:text="${book.quantity}"></td>
+        <td th:text="${book.price}"></td>
+        <td class="actions">
+            <a class="edit" th:href="@{/books/edit/{id}(id=${book.id})}">Edit</a>
+            <a class="delete"
+               th:href="@{/books/delete/{id}(id=${book.id})}"
+               onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<a th:href="@{/index}" class="back-link">← Back</a>
+
+</body>
+</html>
